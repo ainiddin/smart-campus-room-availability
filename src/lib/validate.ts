@@ -27,8 +27,17 @@ export function validate(input: ValidateInput, now: number): ValidationResult {
     return { ok: false, code: 'PAST_START', message: 'Start time must be in the future.' };
   }
 
-  if (!Number.isFinite(durNum) || durNum <= 0 || durNum > 120) {
+  if (durNum <= 0) {
     return { ok: false, code: 'INVALID_DURATION', message: 'Duration must be greater than 0 and at most 120 minutes.' };
+  }
+
+  // Issue #1: say exactly what is wrong when the request is too long.
+  if (durNum > 120) {
+    return {
+      ok: false,
+      code: 'INVALID_DURATION',
+      message: `Duration of ${durNum} minutes is too long. The maximum is 120 minutes; please enter 120 or less.`,
+    };
   }
 
   return { ok: true, code: 'OK', message: '' };
