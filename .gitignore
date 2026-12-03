@@ -22,3 +22,14 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Secrets and local environment (never commit)
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+
+# Generated test/coverage output
+coverage
+test-results.txt
