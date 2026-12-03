@@ -29,13 +29,26 @@ describe('duration boundary (Issue #2)', () => {
     expect(r.message).toBe('Duration of 121 minutes is too long. The maximum is 120 minutes; please enter 120 or less.');
   });
 
-  it('121 minutes never reaches the booking check, bookings unchanged', () => {
+  it('bookings unchanged after 121 and 120 minute requests', () => {
     const before = bookingsSnapshot();
     const r = v('121');
     expect(r.ok).toBe(false);
-    // a valid 120-minute request still goes through the normal check
     const s = new Date(START).getTime();
     checkAvailability(s, s + 120 * 60_000, BOOKINGS, false);
     expect(bookingsSnapshot()).toBe(before);
+  });
+
+  it('120.5 minutes -> INVALID_DURATION with "too long" message', () => {
+    const r = v('120.5');
+    expect(r.ok).toBe(false);
+    expect(r.code).toBe('INVALID_DURATION');
+    expect(r.message).toBe('Duration of 120.5 minutes is too long. The maximum is 120 minutes; please enter 120 or less.');
+  });
+
+  it('-5 minutes -> INVALID_DURATION with range message', () => {
+    const r = v('-5');
+    expect(r.ok).toBe(false);
+    expect(r.code).toBe('INVALID_DURATION');
+    expect(r.message).toBe('Duration must be greater than 0 and at most 120 minutes.');
   });
 });
