@@ -27,7 +27,7 @@ export function validate(input: ValidateInput, now: number): ValidationResult {
     return { ok: false, code: 'PAST_START', message: 'Start time must be in the future.' };
   }
 
-  if (!Number.isFinite(durNum) || durNum <= 0) {
+  if (durNum <= 0) {
     return { ok: false, code: 'INVALID_DURATION', message: 'Duration must be greater than 0 and at most 120 minutes.' };
   }
 
